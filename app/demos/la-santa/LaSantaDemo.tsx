@@ -1,7 +1,8 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- vinext local preview has no Cloudflare Images binding */
+
 import { FormEvent, useState } from "react";
-import Image from "next/image";
 import { events, gallery, highlights, menu, navigation, units } from "./content";
 import styles from "./la-santa.module.css";
 
@@ -24,7 +25,7 @@ export function LaSantaDemo() {
 
       <header className={styles.header}>
         <a className={styles.logoLink} href="#inicio" aria-label="La Santa — início">
-          <Image src={logo} alt="La Santa Café e Bistrô" width={634} height={678} priority />
+          <img src={logo} alt="La Santa Café e Bistrô" width="634" height="678" />
         </a>
 
         <button
@@ -48,12 +49,12 @@ export function LaSantaDemo() {
 
       <section className={styles.hero} id="inicio">
         <div className={styles.heroPhoto}>
-          <Image src="/images/la-santa/cafe-interior.jpg" alt="Ambiente de cafeteria com mesa, cafeteira e plantas" fill sizes="(max-width: 980px) 100vw, 52vw" priority />
+          <img src="/images/la-santa/cafe-interior.jpg" alt="Ambiente de cafeteria com mesa, cafeteira e plantas" width="1800" height="1200" fetchPriority="high" />
           <span className={styles.photoNote}>Imagem ilustrativa</span>
         </div>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Café · afeto · encontros</p>
-          <Image className={styles.heroLogo} src={logo} alt="La Santa Café e Bistrô" width={634} height={678} priority />
+          <img className={styles.heroLogo} src={logo} alt="La Santa Café e Bistrô" width="634" height="678" />
           <h1>Sabores que transformam momentos em boas lembranças.</h1>
           <p className={styles.lead}>Cafés, receitas especiais e um ambiente acolhedor para encontros, celebrações e pequenas pausas que fazem bem.</p>
           <div className={styles.actions}>
@@ -91,7 +92,7 @@ export function LaSantaDemo() {
           <p className={styles.eyebrow}>Uma pausa do seu jeito</p>
           <h2 id="menu-title">Do café ao bistrô</h2>
           <p>Seleção visual com produtos e valores meramente ilustrativos.</p>
-          <Image src="/images/la-santa/cafe-especial.jpg" alt="Pessoas brindando com cafés especiais" width={1400} height={933} sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 34vw" />
+          <img src="/images/la-santa/cafe-especial.jpg" alt="Pessoas brindando com cafés especiais" width="1400" height="933" loading="lazy" decoding="async" />
           <small>Imagem ilustrativa</small>
         </div>
         <div className={styles.menuPanel}>
@@ -147,7 +148,7 @@ export function LaSantaDemo() {
 
       <section className={styles.eventsSection} id="eventos" aria-labelledby="events-title">
         <div className={styles.eventsImage}>
-          <Image src="/images/la-santa/doces.jpg" alt="Sobremesa especial de chocolate com sorvete" fill sizes="(max-width: 980px) 100vw, 50vw" />
+          <img src="/images/la-santa/doces.jpg" alt="Sobremesa especial de chocolate com sorvete" width="1400" height="2100" loading="lazy" decoding="async" />
           <span className={styles.photoNote}>Imagem ilustrativa</span>
         </div>
         <div className={styles.eventsCopy}>
@@ -172,7 +173,7 @@ export function LaSantaDemo() {
         <div className={styles.galleryGrid}>
           {gallery.map((item, index) => (
             <figure key={item.src} className={styles[`gallery${index + 1}`]}>
-              <Image src={item.src} alt={item.alt} fill sizes="(max-width: 680px) 100vw, 55vw" />
+              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
               <figcaption>{item.label}<small>Imagem ilustrativa</small></figcaption>
             </figure>
           ))}
@@ -214,7 +215,7 @@ export function LaSantaDemo() {
       </section>
 
       <section className={styles.proposal} id="proposta" aria-labelledby="proposal-title">
-        <Image src={logo} alt="La Santa Café e Bistrô" width={634} height={678} />
+        <img src={logo} alt="La Santa Café e Bistrô" width="634" height="678" loading="lazy" decoding="async" />
         <div>
           <p className={styles.eyebrow}>Proposta Mediatrix Tech</p>
           <h2 id="proposal-title">Uma nova experiência digital para a La Santa</h2>
@@ -228,7 +229,7 @@ export function LaSantaDemo() {
 
       <footer className={styles.footer}>
         <div className={styles.footerMain}>
-          <Image src={logo} alt="La Santa Café e Bistrô" width={634} height={678} />
+          <img src={logo} alt="La Santa Café e Bistrô" width="634" height="678" loading="lazy" decoding="async" />
           <p>Café, afeto e encontros especiais em Santa Maria.</p>
           <nav aria-label="Links do rodapé">
             {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
