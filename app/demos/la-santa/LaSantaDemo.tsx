@@ -1,0 +1,245 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import Image from "next/image";
+import { events, gallery, highlights, menu, navigation, units } from "./content";
+import styles from "./la-santa.module.css";
+
+const logo = "/images/la-santa/logo-la-santa-cafe-bistro.png";
+
+export function LaSantaDemo() {
+  const categories = Object.keys(menu) as Array<keyof typeof menu>;
+  const [activeCategory, setActiveCategory] = useState<keyof typeof menu>("Cafés");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  function submitDemo(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSent(true);
+  }
+
+  return (
+    <main className={styles.site}>
+      <div className={styles.demoBar}>Conceito visual · conteúdo e informações sujeitos à confirmação</div>
+
+      <header className={styles.header}>
+        <a className={styles.logoLink} href="#inicio" aria-label="La Santa — início">
+          <Image src={logo} alt="La Santa Café e Bistrô" width={634} height={678} priority />
+        </a>
+
+        <button
+          className={styles.menuButton}
+          type="button"
+          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+        </button>
+
+        <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`} aria-label="Navegação principal">
+          {navigation.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+          ))}
+          <a className={styles.navCta} href="#contato" onClick={() => setMenuOpen(false)}>Falar pelo WhatsApp</a>
+        </nav>
+      </header>
+
+      <section className={styles.hero} id="inicio">
+        <div className={styles.heroPhoto}>
+          <Image src="/images/la-santa/cafe-interior.jpg" alt="Ambiente de cafeteria com mesa, cafeteira e plantas" fill sizes="(max-width: 980px) 100vw, 52vw" priority />
+          <span className={styles.photoNote}>Imagem ilustrativa</span>
+        </div>
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>Café · afeto · encontros</p>
+          <Image className={styles.heroLogo} src={logo} alt="La Santa Café e Bistrô" width={634} height={678} priority />
+          <h1>Sabores que transformam momentos em boas lembranças.</h1>
+          <p className={styles.lead}>Cafés, receitas especiais e um ambiente acolhedor para encontros, celebrações e pequenas pausas que fazem bem.</p>
+          <div className={styles.actions}>
+            <a className={styles.primaryButton} href="#cardapio">Conhecer o cardápio <span aria-hidden="true">↗</span></a>
+            <a className={styles.textLink} href="#contato">Falar com a La Santa <span aria-hidden="true">→</span></a>
+          </div>
+          <div className={styles.heroDetail} aria-hidden="true"><span>Desde o primeiro aroma</span><i /></div>
+        </div>
+      </section>
+
+      <section className={styles.manifesto} aria-label="Apresentação">
+        <p>Mais do que uma cafeteria</p>
+        <h2>Um convite para <em>saborear o tempo.</em></h2>
+      </section>
+
+      <section className={styles.section} aria-labelledby="diferenciais-title">
+        <div className={styles.sectionHeading}>
+          <p className={styles.eyebrow}>Tudo para receber bem</p>
+          <h2 id="diferenciais-title">Pequenos detalhes.<br />Grandes momentos.</h2>
+          <p>Uma experiência pensada do primeiro café à última conversa.</p>
+        </div>
+        <div className={styles.highlightGrid}>
+          {highlights.map((item, index) => (
+            <article className={styles.highlightCard} key={item.title} style={{ animationDelay: `${index * 70}ms` }}>
+              <span className={styles.icon} aria-hidden="true">{item.icon}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.menuSection}`} id="cardapio" aria-labelledby="menu-title">
+        <div className={styles.menuIntro}>
+          <p className={styles.eyebrow}>Uma pausa do seu jeito</p>
+          <h2 id="menu-title">Do café ao bistrô</h2>
+          <p>Seleção visual com produtos e valores meramente ilustrativos.</p>
+          <Image src="/images/la-santa/cafe-especial.jpg" alt="Pessoas brindando com cafés especiais" width={1400} height={933} sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 34vw" />
+          <small>Imagem ilustrativa</small>
+        </div>
+        <div className={styles.menuPanel}>
+          <div className={styles.tabs} role="tablist" aria-label="Categorias do cardápio">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === category}
+                className={activeCategory === category ? styles.activeTab : ""}
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          <div className={styles.menuItems} role="tabpanel">
+            {menu[activeCategory].map((item) => (
+              <article key={item.name}>
+                <div><h3>{item.name}</h3><p>{item.detail}</p></div>
+                <span>{item.price}<small>exemplo</small></span>
+              </article>
+            ))}
+          </div>
+          <p className={styles.disclaimer}>Cardápio, disponibilidade e preços são exemplos para apresentação. Confirmar com a empresa.</p>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.unitsSection}`} id="unidades" aria-labelledby="units-title">
+        <div className={styles.sectionHeading}>
+          <p className={styles.eyebrow}>Perto de você</p>
+          <h2 id="units-title">Encontre a sua La Santa</h2>
+          <p>Endereços e horários reunidos para facilitar cada visita.</p>
+        </div>
+        <div className={styles.unitGrid}>
+          {units.map((unit, index) => (
+            <article className={styles.unitCard} key={unit.name}>
+              <div className={styles.unitNumber}>0{index + 1}</div>
+              <p className={styles.eyebrow}>Santa Maria · RS</p>
+              <h3>{unit.name}</h3>
+              <p>{unit.address}</p>
+              <p>{unit.hours}</p>
+              <div>
+                <a href="#contato">Como chegar <span aria-hidden="true">↗</span></a>
+                <a href="#contato">WhatsApp <span aria-hidden="true">→</span></a>
+              </div>
+              <small>Informações ilustrativas — confirmar com a empresa.</small>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.eventsSection} id="eventos" aria-labelledby="events-title">
+        <div className={styles.eventsImage}>
+          <Image src="/images/la-santa/doces.jpg" alt="Sobremesa especial de chocolate com sorvete" fill sizes="(max-width: 980px) 100vw, 50vw" />
+          <span className={styles.photoNote}>Imagem ilustrativa</span>
+        </div>
+        <div className={styles.eventsCopy}>
+          <p className={styles.eyebrow}>Celebre com sabor</p>
+          <h2 id="events-title">A La Santa também vai até o seu momento.</h2>
+          <p>Para comemorar, reunir a equipe ou surpreender alguém, uma seleção sob medida pode deixar tudo ainda mais especial.</p>
+          <div className={styles.eventList}>
+            {events.map((item, index) => (
+              <article key={item.title}><span>0{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>
+            ))}
+          </div>
+          <a className={styles.primaryButton} href="#contato">Solicitar orçamento <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.gallerySection}`} id="galeria" aria-labelledby="gallery-title">
+        <div className={styles.sectionHeading}>
+          <p className={styles.eyebrow}>Atmosfera La Santa</p>
+          <h2 id="gallery-title">Feito para sentir</h2>
+          <p>Imagens provisórias para representar a direção visual da experiência.</p>
+        </div>
+        <div className={styles.galleryGrid}>
+          {gallery.map((item, index) => (
+            <figure key={item.src} className={styles[`gallery${index + 1}`]}>
+              <Image src={item.src} alt={item.alt} fill sizes="(max-width: 680px) 100vw, 55vw" />
+              <figcaption>{item.label}<small>Imagem ilustrativa</small></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.reviews} aria-labelledby="reviews-title">
+        <div>
+          <p className={styles.eyebrow}>Quem vive, recomenda</p>
+          <h2 id="reviews-title">Boas experiências merecem ser compartilhadas.</h2>
+        </div>
+        <article>
+          <div className={styles.stars} aria-hidden="true">★★★★★</div>
+          <blockquote>“Espaço reservado para avaliações reais dos clientes.”</blockquote>
+          <p>Avaliações verificadas poderão ser exibidas aqui após autorização.</p>
+          <span>Google</span>
+        </article>
+      </section>
+
+      <section className={styles.contact} id="contato" aria-labelledby="contact-title">
+        <div className={styles.contactCopy}>
+          <p className={styles.eyebrow}>Vamos conversar?</p>
+          <h2 id="contact-title">Seu próximo momento começa aqui.</h2>
+          <p>Use este espaço para tirar dúvidas, planejar uma encomenda ou solicitar um orçamento.</p>
+          <dl>
+            <div><dt>WhatsApp</dt><dd>Número a confirmar</dd></div>
+            <div><dt>Instagram</dt><dd>Perfil oficial a confirmar</dd></div>
+            <div><dt>Atendimento</dt><dd>Horários a confirmar</dd></div>
+          </dl>
+        </div>
+        <form className={styles.form} onSubmit={submitDemo}>
+          <div><label htmlFor="name">Nome</label><input id="name" name="name" placeholder="Como podemos chamar você?" required /></div>
+          <div><label htmlFor="phone">Telefone</label><input id="phone" name="phone" type="tel" placeholder="(55) 00000-0000" required /></div>
+          <div><label htmlFor="subject">Assunto</label><input id="subject" name="subject" placeholder="Encomenda, evento ou dúvida" required /></div>
+          <div><label htmlFor="message">Mensagem</label><textarea id="message" name="message" rows={4} placeholder="Conte um pouco do que você precisa" required /></div>
+          <button className={styles.primaryButton} type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
+          <p className={styles.formNote} aria-live="polite">{sent ? "Demonstração concluída — o formulário real será conectado após aprovação." : "Formulário demonstrativo. Nenhuma informação será enviada."}</p>
+        </form>
+      </section>
+
+      <section className={styles.proposal} id="proposta" aria-labelledby="proposal-title">
+        <Image src={logo} alt="La Santa Café e Bistrô" width={634} height={678} />
+        <div>
+          <p className={styles.eyebrow}>Proposta Mediatrix Tech</p>
+          <h2 id="proposal-title">Uma nova experiência digital para a La Santa</h2>
+          <p>Esta demonstração apresenta uma possibilidade visual para fortalecer a presença digital da La Santa Cafeteria, facilitar o acesso ao cardápio, divulgar unidades, receber solicitações de eventos e transformar pesquisas online em novas visitas.</p>
+          <div className={styles.actions}>
+            <a className={styles.lightButton} href="#contato">Solicitar proposta <span aria-hidden="true">↗</span></a>
+            <a className={styles.lightLink} href="#contato">Falar com a Mediatrix Tech <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerMain}>
+          <Image src={logo} alt="La Santa Café e Bistrô" width={634} height={678} />
+          <p>Café, afeto e encontros especiais em Santa Maria.</p>
+          <nav aria-label="Links do rodapé">
+            {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          </nav>
+          <div className={styles.socials}><a href="#contato">Instagram</a><a href="#contato">WhatsApp</a></div>
+        </div>
+        <div className={styles.footerNote}>
+          <p>Demonstração visual desenvolvida pela Mediatrix Tech. Conteúdos, imagens e informações comerciais estão sujeitos à confirmação da La Santa Café e Bistrô.</p>
+          <a href="#inicio">Voltar ao topo ↑</a>
+        </div>
+      </footer>
+    </main>
+  );
+}
