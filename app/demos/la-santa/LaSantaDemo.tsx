@@ -16,8 +16,14 @@ function MediatrixMark({ compact = false }: { compact?: boolean }) {
       className={`${styles.mediatrixMark} ${compact ? styles.mediatrixMarkCompact : ""}`}
       aria-label="Mediatrix Tech"
     >
-      <strong>Mediatrix</strong>
-      <small>Tech</small>
+      <img
+        src="/images/mediatrix-tech-logo.png"
+        alt=""
+        width="720"
+        height="720"
+        loading={compact ? "lazy" : "eager"}
+        decoding="async"
+      />
     </span>
   );
 }
@@ -34,7 +40,7 @@ export function LaSantaDemo() {
   }
 
   return (
-    <main className={styles.site}>
+    <main className={`${styles.site} ${menuOpen ? styles.menuIsOpen : ""}`}>
       <div className={styles.demoBar}>
         <span>Projeto demonstrativo criado por <strong>Mediatrix Tech</strong></span>
         <a href={mediatrixWhatsApp} target="_blank" rel="noreferrer">
@@ -54,18 +60,19 @@ export function LaSantaDemo() {
             rel="noreferrer"
             aria-label="Projeto criado pela Mediatrix Tech"
           >
-            <span>Projeto por</span>
+            <span className={styles.headerByline}>Projeto por</span>
             <MediatrixMark />
           </a>
         </div>
 
         <button
-          className={styles.menuButton}
+          className={`${styles.menuButton} ${menuOpen ? styles.menuButtonOpen : ""}`}
           type="button"
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
+          <small>{menuOpen ? "Fechar" : "Menu"}</small>
           <span />
           <span />
         </button>

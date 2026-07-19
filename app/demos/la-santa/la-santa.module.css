@@ -71,7 +71,7 @@
   text-decoration: none;
 }
 
-.headerMediatrix > span {
+.headerByline {
   color: #9b8981;
   font-size: 7px;
   font-weight: 800;
@@ -80,15 +80,7 @@
 }
 
 .headerMediatrix .mediatrixMark {
-  gap: 5px;
-}
-
-.headerMediatrix .mediatrixMark strong {
-  font-size: 20px;
-}
-
-.headerMediatrix .mediatrixMark small {
-  font-size: 7px;
+  width: 66px;
 }
 
 .nav {
@@ -178,16 +170,16 @@
   content: "";
 }
 
-.heroPhoto img,
-.eventsImage img {
+.heroPhoto > img,
+.eventsImage > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 1s cubic-bezier(.2,.8,.2,1);
 }
 
-.hero:hover .heroPhoto img,
-.eventsSection:hover .eventsImage img {
+.hero:hover .heroPhoto > img,
+.eventsSection:hover .eventsImage > img {
   transform: scale(1.025);
 }
 
@@ -205,25 +197,18 @@
 
 .mediatrixMark {
   display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  color: currentColor;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1;
-  white-space: nowrap;
+  width: 190px;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 12px 35px rgb(0 0 0 / 22%);
 }
 
-.mediatrixMark strong {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.055em;
-}
-
-.mediatrixMark small {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .19em;
-  text-transform: uppercase;
+.mediatrixMark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .mediatrixMarkCompact {
@@ -231,21 +216,14 @@
   z-index: 3;
   top: 16px;
   right: 16px;
-  padding: 9px 11px;
+  width: 78px;
+  padding: 3px;
   border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
   background: rgb(32 20 17 / 62%);
   box-shadow: 0 8px 30px rgb(0 0 0 / 14%);
   color: white;
   backdrop-filter: blur(8px);
-}
-
-.mediatrixMarkCompact strong {
-  font-size: 13px;
-  letter-spacing: -.035em;
-}
-
-.mediatrixMarkCompact small {
-  font-size: 6px;
 }
 
 .heroCopy {
@@ -765,14 +743,14 @@
   background: #d7c8bc;
 }
 
-.galleryGrid img {
+.galleryGrid figure > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 500ms cubic-bezier(.2,.8,.2,1), filter 500ms ease;
 }
 
-.galleryGrid figure:hover img {
+.galleryGrid figure:hover > img {
   filter: saturate(.8);
   transform: scale(1.045);
 }
@@ -966,17 +944,7 @@
 }
 
 .mediatrixIdentity .mediatrixMark {
-  display: grid;
-  gap: 8px;
-}
-
-.mediatrixIdentity .mediatrixMark strong {
-  font-size: clamp(35px, 4vw, 55px);
-}
-
-.mediatrixIdentity .mediatrixMark small {
-  color: #e7b9ad;
-  font-size: 12px;
+  width: min(100%, 210px);
 }
 
 .mediatrixIdentity > span {
@@ -1171,18 +1139,48 @@
 
 @media (max-width: 980px) {
   .site { --page: min(100% - 36px, 760px); }
+  .header { backdrop-filter: none; }
   .menuButton {
     position: relative;
     z-index: 52;
     display: grid;
-    width: 45px;
-    height: 45px;
-    place-content: center;
-    gap: 6px;
-    border: 0;
-    background: transparent;
+    width: 74px;
+    height: 48px;
+    align-content: center;
+    align-items: center;
+    padding: 0 10px;
+    border: 1px solid rgb(104 16 18 / 28%);
+    background: var(--paper);
+    column-gap: 8px;
+    cursor: pointer;
+    grid-template-columns: 1fr 24px;
+    grid-template-rows: 1fr 1fr;
+    row-gap: 5px;
   }
-  .menuButton span { width: 24px; height: 1px; background: var(--wine-dark); }
+  .menuButton small {
+    align-self: center;
+    color: var(--wine-dark);
+    font-size: 8px;
+    font-weight: 800;
+    grid-row: 1 / 3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .menuButton span {
+    width: 24px;
+    height: 2px;
+    background: var(--wine-dark);
+    transition: transform 180ms ease;
+  }
+  .menuButton span:nth-of-type(1) { align-self: end; }
+  .menuButton span:nth-of-type(2) { align-self: start; }
+  .menuButtonOpen span {
+    position: absolute;
+    top: 22px;
+    right: 9px;
+  }
+  .menuButtonOpen span:nth-of-type(1) { transform: rotate(45deg); }
+  .menuButtonOpen span:nth-of-type(2) { transform: rotate(-45deg); }
   .nav {
     position: fixed;
     z-index: 51;
@@ -1192,15 +1190,38 @@
     align-items: center;
     flex-direction: column;
     justify-content: center;
-    gap: 26px;
-    background: var(--cream);
+    overflow-y: auto;
+    padding: 105px 24px 45px;
+    gap: 5px;
+    background: #faf5ed;
     opacity: 0;
     transform: translateY(-12px);
     transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
   }
   .navOpen { visibility: visible; opacity: 1; transform: translateY(0); }
-  .nav a { font-family: Georgia, serif; font-size: 26px; font-weight: 400; }
-  .nav .navCta { margin-top: 12px; font-family: Arial, sans-serif; font-size: 10px; font-weight: 800; }
+  .nav a {
+    width: min(310px, 100%);
+    padding: 13px 8px;
+    border-bottom: 1px solid #d8c8bb;
+    color: var(--wine-dark);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 7vw, 34px);
+    font-weight: 400;
+    text-align: center;
+  }
+  .nav > a:not(.navCta)::after { display: none; }
+  .nav .navCta {
+    min-height: 70px;
+    align-items: center;
+    margin-top: 18px;
+    border-bottom: 0;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .navCta span { font-size: 8px; }
+  .navCta strong { font-size: 13px; }
+  .menuIsOpen .floatingWhatsApp { visibility: hidden; opacity: 0; }
   .hero { grid-template-columns: 1fr; }
   .heroPhoto { min-height: 520px; }
   .heroCopy { padding: 70px max(30px, 9vw); }
@@ -1231,10 +1252,9 @@
   .headerBrands { min-width: 0; gap: 10px; }
   .logoLink img { width: 62px; height: 52px; }
   .headerMediatrix { padding-left: 10px; }
-  .headerMediatrix > span { display: none; }
-  .headerMediatrix .mediatrixMark { display: grid; gap: 2px; }
-  .headerMediatrix .mediatrixMark strong { font-size: 16px; }
-  .headerMediatrix .mediatrixMark small { font-size: 6px; }
+  .headerByline { display: none; }
+  .headerMediatrix .mediatrixMark { width: 50px; }
+  .mediatrixMarkCompact { width: 62px; top: 12px; right: 12px; }
   .heroPhoto { min-height: 440px; }
   .heroCopy { padding: 58px 24px 65px; }
   .heroLogo { width: 100px; height: 108px; }
