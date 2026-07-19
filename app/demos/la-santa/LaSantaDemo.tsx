@@ -7,6 +7,20 @@ import { events, gallery, highlights, menu, navigation, units } from "./content"
 import styles from "./la-santa.module.css";
 
 const logo = "/images/la-santa/logo-la-santa-cafe-bistro.png";
+const mediatrixWhatsApp =
+  "https://wa.me/5555999357388?text=Ol%C3%A1%2C%20vim%20pela%20demonstra%C3%A7%C3%A3o%20da%20La%20Santa%20e%20quero%20comprar%20este%20site.";
+
+function MediatrixMark({ compact = false }: { compact?: boolean }) {
+  return (
+    <span
+      className={`${styles.mediatrixMark} ${compact ? styles.mediatrixMarkCompact : ""}`}
+      aria-label="Mediatrix Tech"
+    >
+      <strong>Mediatrix</strong>
+      <small>Tech</small>
+    </span>
+  );
+}
 
 export function LaSantaDemo() {
   const categories = Object.keys(menu) as Array<keyof typeof menu>;
@@ -21,12 +35,29 @@ export function LaSantaDemo() {
 
   return (
     <main className={styles.site}>
-      <div className={styles.demoBar}>Conceito visual · conteúdo e informações sujeitos à confirmação</div>
+      <div className={styles.demoBar}>
+        <span>Projeto demonstrativo criado por <strong>Mediatrix Tech</strong></span>
+        <a href={mediatrixWhatsApp} target="_blank" rel="noreferrer">
+          Comprar este site · +55 55 99935-7388
+        </a>
+      </div>
 
       <header className={styles.header}>
-        <a className={styles.logoLink} href="#inicio" aria-label="La Santa — início">
-          <img src={logo} alt="La Santa Café e Bistrô" width="634" height="678" />
-        </a>
+        <div className={styles.headerBrands}>
+          <a className={styles.logoLink} href="#inicio" aria-label="La Santa — início">
+            <img src={logo} alt="La Santa Café e Bistrô" width="634" height="678" />
+          </a>
+          <a
+            className={styles.headerMediatrix}
+            href={mediatrixWhatsApp}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Projeto criado pela Mediatrix Tech"
+          >
+            <span>Projeto por</span>
+            <MediatrixMark />
+          </a>
+        </div>
 
         <button
           className={styles.menuButton}
@@ -43,13 +74,23 @@ export function LaSantaDemo() {
           {navigation.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
-          <a className={styles.navCta} href="#contato" onClick={() => setMenuOpen(false)}>Falar pelo WhatsApp</a>
+          <a
+            className={styles.navCta}
+            href={mediatrixWhatsApp}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>WhatsApp Mediatrix</span>
+            <strong>+55 55 99935-7388</strong>
+          </a>
         </nav>
       </header>
 
       <section className={styles.hero} id="inicio">
         <div className={styles.heroPhoto}>
           <img src="/images/la-santa/cafe-interior.jpg" alt="Ambiente de cafeteria com mesa, cafeteira e plantas" width="1800" height="1200" fetchPriority="high" />
+          <MediatrixMark compact />
           <span className={styles.photoNote}>Imagem ilustrativa</span>
         </div>
         <div className={styles.heroCopy}>
@@ -92,7 +133,10 @@ export function LaSantaDemo() {
           <p className={styles.eyebrow}>Uma pausa do seu jeito</p>
           <h2 id="menu-title">Do café ao bistrô</h2>
           <p>Seleção visual com produtos e valores meramente ilustrativos.</p>
-          <img src="/images/la-santa/cafe-especial.jpg" alt="Pessoas brindando com cafés especiais" width="1400" height="933" loading="lazy" decoding="async" />
+          <div className={styles.brandedImage}>
+            <img src="/images/la-santa/cafe-especial.jpg" alt="Pessoas brindando com cafés especiais" width="1400" height="933" loading="lazy" decoding="async" />
+            <MediatrixMark compact />
+          </div>
           <small>Imagem ilustrativa</small>
         </div>
         <div className={styles.menuPanel}>
@@ -149,6 +193,7 @@ export function LaSantaDemo() {
       <section className={styles.eventsSection} id="eventos" aria-labelledby="events-title">
         <div className={styles.eventsImage}>
           <img src="/images/la-santa/doces.jpg" alt="Sobremesa especial de chocolate com sorvete" width="1400" height="2100" loading="lazy" decoding="async" />
+          <MediatrixMark compact />
           <span className={styles.photoNote}>Imagem ilustrativa</span>
         </div>
         <div className={styles.eventsCopy}>
@@ -174,6 +219,7 @@ export function LaSantaDemo() {
           {gallery.map((item, index) => (
             <figure key={item.src} className={styles[`gallery${index + 1}`]}>
               <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+              <MediatrixMark compact />
               <figcaption>{item.label}<small>Imagem ilustrativa</small></figcaption>
             </figure>
           ))}
@@ -215,14 +261,19 @@ export function LaSantaDemo() {
       </section>
 
       <section className={styles.proposal} id="proposta" aria-labelledby="proposal-title">
-        <img src={logo} alt="La Santa Café e Bistrô" width="634" height="678" loading="lazy" decoding="async" />
+        <div className={styles.mediatrixIdentity}>
+          <MediatrixMark />
+          <span>Estratégia · Design · Tecnologia</span>
+        </div>
         <div>
-          <p className={styles.eyebrow}>Proposta Mediatrix Tech</p>
-          <h2 id="proposal-title">Uma nova experiência digital para a La Santa</h2>
-          <p>Esta demonstração apresenta uma possibilidade visual para fortalecer a presença digital da La Santa Cafeteria, facilitar o acesso ao cardápio, divulgar unidades, receber solicitações de eventos e transformar pesquisas online em novas visitas.</p>
+          <p className={styles.eyebrow}>Um projeto da Mediatrix Tech</p>
+          <h2 id="proposal-title">Gostou deste projeto? Ele pode ser seu.</h2>
+          <p>A Mediatrix Tech transforma esta demonstração em um site oficial, pronto para apresentar a marca, divulgar o cardápio, promover as unidades e converter visitas em novos clientes.</p>
           <div className={styles.actions}>
-            <a className={styles.lightButton} href="#contato">Solicitar proposta <span aria-hidden="true">↗</span></a>
-            <a className={styles.lightLink} href="#contato">Falar com a Mediatrix Tech <span aria-hidden="true">→</span></a>
+            <a className={styles.buySiteButton} href={mediatrixWhatsApp} target="_blank" rel="noreferrer">
+              Comprar este site no WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+            <a className={styles.lightLink} href="tel:+5555999357388">+55 55 99935-7388 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -234,13 +285,28 @@ export function LaSantaDemo() {
           <nav aria-label="Links do rodapé">
             {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <div className={styles.socials}><a href="#contato">Instagram</a><a href="#contato">WhatsApp</a></div>
+          <div className={styles.socials}>
+            <a href="#contato">Instagram</a>
+            <a href={mediatrixWhatsApp} target="_blank" rel="noreferrer">Mediatrix Tech</a>
+          </div>
         </div>
         <div className={styles.footerNote}>
           <p>Demonstração visual desenvolvida pela Mediatrix Tech. Conteúdos, imagens e informações comerciais estão sujeitos à confirmação da La Santa Café e Bistrô.</p>
           <a href="#inicio">Voltar ao topo ↑</a>
         </div>
       </footer>
+
+      <a
+        className={styles.floatingWhatsApp}
+        href={mediatrixWhatsApp}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Comprar este site pelo WhatsApp da Mediatrix Tech"
+      >
+        <span aria-hidden="true">↗</span>
+        <strong>Comprar este site</strong>
+        <small>WhatsApp Mediatrix</small>
+      </a>
     </main>
   );
 }
