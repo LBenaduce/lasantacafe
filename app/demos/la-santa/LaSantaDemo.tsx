@@ -7,6 +7,7 @@ import { events, gallery, highlights, menu, navigation, units } from "./content"
 import styles from "./la-santa.module.css";
 
 const logo = "/images/la-santa/logo-la-santa-cafe-bistro.png";
+const mediatrixInstagram = "https://www.instagram.com/mediatrixtech/";
 const mediatrixWhatsApp =
   "https://wa.me/5555999357388?text=Ol%C3%A1%2C%20vim%20pela%20demonstra%C3%A7%C3%A3o%20da%20La%20Santa%20e%20quero%20comprar%20este%20site.";
 
@@ -293,7 +294,7 @@ export function LaSantaDemo() {
             {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className={styles.socials}>
-            <a href="#contato">Instagram</a>
+            <a href={mediatrixInstagram} target="_blank" rel="noreferrer">Instagram Mediatrix</a>
             <a href={mediatrixWhatsApp} target="_blank" rel="noreferrer">Mediatrix Tech</a>
           </div>
         </div>
