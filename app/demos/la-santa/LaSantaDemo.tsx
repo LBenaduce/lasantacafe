@@ -3,13 +3,26 @@
 /* eslint-disable @next/next/no-img-element -- vinext local preview has no Cloudflare Images binding */
 
 import { FormEvent, useState } from "react";
-import { events, gallery, highlights, menu, navigation, units } from "./content";
+import {
+  events,
+  gallery,
+  highlights,
+  LA_SANTA_WHATSAPP,
+  menu,
+  navigation,
+  units,
+} from "./content";
 import styles from "./la-santa.module.css";
 
 const logo = "/images/la-santa/logo-la-santa-cafe-bistro.png";
 const mediatrixInstagram = "https://www.instagram.com/mediatrixtech/";
 const mediatrixWhatsApp =
   "https://wa.me/5555999357388?text=Ol%C3%A1%2C%20vim%20pela%20demonstra%C3%A7%C3%A3o%20da%20La%20Santa%20e%20quero%20comprar%20este%20site.";
+const laSantaHeaderMessage = "Olá! Gostaria de receber informações sobre a La Santa.";
+
+function createLaSantaWhatsAppUrl(message: string) {
+  return `https://wa.me/${LA_SANTA_WHATSAPP}?text=${encodeURIComponent(message)}`;
+}
 
 function MapPinIcon() {
   return (
@@ -24,6 +37,15 @@ function NavigationIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="m3 11 18-8-8 18-2.2-7.8L3 11Z" />
+    </svg>
+  );
+}
+
+function MessageIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.3 9.3 0 0 1-4-.9L3 21l1.8-4.6A8.4 8.4 0 1 1 21 11.5Z" />
+      <path d="M8.5 9.2c.7 2.6 2.2 4.1 4.8 4.8" />
     </svg>
   );
 }
@@ -99,6 +121,16 @@ export function LaSantaDemo() {
           {navigation.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
+          <a
+            className={styles.laSantaNavContact}
+            href={createLaSantaWhatsAppUrl(laSantaHeaderMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar com a La Santa pelo WhatsApp (nova aba)"
+            onClick={() => setMenuOpen(false)}
+          >
+            WhatsApp La Santa
+          </a>
           <a
             className={styles.navCta}
             href={mediatrixWhatsApp}
@@ -219,6 +251,7 @@ export function LaSantaDemo() {
               />
               <div className={styles.unitActions}>
                 <a
+                  className={styles.unitNavButton}
                   href={unit.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -228,6 +261,7 @@ export function LaSantaDemo() {
                   Abrir no Google Maps
                 </a>
                 <a
+                  className={styles.unitNavButton}
                   href={unit.wazeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -235,6 +269,16 @@ export function LaSantaDemo() {
                 >
                   <NavigationIcon />
                   Abrir no Waze
+                </a>
+                <a
+                  className={styles.unitContactButton}
+                  href={createLaSantaWhatsAppUrl(unit.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Falar com a ${unit.name} pelo WhatsApp (nova aba)`}
+                >
+                  <MessageIcon />
+                  Falar com a La Santa
                 </a>
               </div>
             </article>

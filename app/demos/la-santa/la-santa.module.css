@@ -127,6 +127,28 @@
   transition: background 180ms ease, transform 180ms ease;
 }
 
+.nav .laSantaNavContact {
+  padding: 11px 13px;
+  border: 1px solid rgb(31 143 85 / 45%);
+  border-radius: 3px;
+  color: #177746;
+  font-size: 9px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav .laSantaNavContact::after {
+  display: none;
+}
+
+.nav .laSantaNavContact:hover,
+.nav .laSantaNavContact:focus-visible {
+  border-color: #177746;
+  background: #177746;
+  color: white;
+}
+
 .navCta span {
   color: rgb(255 255 255 / 70%);
   font-size: 7px;
@@ -675,6 +697,7 @@
 
 .unitActions {
   display: flex;
+  flex-wrap: wrap;
   padding: 20px 16px 24px;
   gap: 12px;
 }
@@ -698,9 +721,21 @@
   transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-.unitActions a:first-child {
+.unitActions .unitNavButton:first-child {
   background: var(--wine);
   color: white;
+}
+
+.unitActions .unitContactButton {
+  flex-basis: 100%;
+  border-color: #1f8f55;
+  background: #1f8f55;
+  color: white;
+}
+
+.unitActions .unitContactButton:hover,
+.unitActions .unitContactButton:focus-visible {
+  background: #177746;
 }
 
 .unitActions a:hover,
@@ -1275,6 +1310,13 @@
     align-items: center;
     margin-top: 18px;
     border-bottom: 0;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .nav .laSantaNavContact {
+    margin-top: 12px;
+    border: 1px solid #1f8f55;
     font-family: Arial, sans-serif;
     font-size: 10px;
     font-weight: 800;

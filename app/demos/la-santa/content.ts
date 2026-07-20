@@ -7,6 +7,8 @@ export const navigation = [
   ["Contato", "#contato"],
 ] as const;
 
+export const LA_SANTA_WHATSAPP = "555530288855";
+
 export const highlights = [
   { icon: "☕", title: "Cafés especiais", text: "Métodos e sabores para descobrir no seu tempo." },
   { icon: "✦", title: "Doces & salgados", text: "Receitas que transformam uma pausa em um momento." },
@@ -57,6 +59,8 @@ export const units = [
       "https://www.google.com/maps/search/?api=1&query=Rua+Serafim+Valandro+1750+Santa+Maria+RS",
     wazeUrl:
       "https://www.waze.com/ul?q=Rua%20Serafim%20Valandro%201750%20Santa%20Maria%20RS&navigate=yes",
+    whatsappMessage:
+      "Olá! Gostaria de receber informações sobre a unidade La Santa Centro.",
   },
   {
     name: "La Santa Royal Plaza Shopping",
@@ -72,6 +76,8 @@ export const units = [
       "https://www.google.com/maps/search/?api=1&query=Royal+Plaza+Shopping+Santa+Maria+RS",
     wazeUrl:
       "https://www.waze.com/ul?q=Royal%20Plaza%20Shopping%20Santa%20Maria%20RS&navigate=yes",
+    whatsappMessage:
+      "Olá! Gostaria de receber informações sobre a unidade La Santa no Royal Plaza Shopping.",
   },
 ];
 
