@@ -45,14 +45,33 @@ export const menu = {
 
 export const units = [
   {
-    name: "Unidade Centro",
-    address: "Endereço e número a confirmar · Santa Maria — RS",
-    hours: "Horários de atendimento a confirmar",
+    name: "La Santa Centro",
+    address: [
+      "Rua Serafim Valandro, 1750 — Centro",
+      "Santa Maria — RS",
+      "CEP 97015-630",
+    ],
+    mapUrl:
+      "https://www.google.com/maps?q=Rua%20Serafim%20Valandro%201750%20Santa%20Maria%20RS&output=embed",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Rua+Serafim+Valandro+1750+Santa+Maria+RS",
+    wazeUrl:
+      "https://www.waze.com/ul?q=Rua%20Serafim%20Valandro%201750%20Santa%20Maria%20RS&navigate=yes",
   },
   {
-    name: "Unidade Bairro",
-    address: "Endereço e número a confirmar · Santa Maria — RS",
-    hours: "Horários de atendimento a confirmar",
+    name: "La Santa Royal Plaza Shopping",
+    address: [
+      "Av. Nossa Senhora das Dores, 305 — Nossa Senhora das Dores",
+      "Royal Plaza Shopping — térreo",
+      "Santa Maria — RS",
+      "CEP 97050-531",
+    ],
+    mapUrl:
+      "https://www.google.com/maps?q=Royal%20Plaza%20Shopping%20Santa%20Maria%20RS&output=embed",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Royal+Plaza+Shopping+Santa+Maria+RS",
+    wazeUrl:
+      "https://www.waze.com/ul?q=Royal%20Plaza%20Shopping%20Santa%20Maria%20RS&navigate=yes",
   },
 ];
 

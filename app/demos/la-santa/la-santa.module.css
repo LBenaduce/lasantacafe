@@ -598,10 +598,9 @@
 
 .unitCard {
   position: relative;
-  min-height: 410px;
-  padding: 50px;
   overflow: hidden;
   border: 1px solid #d8c8bb;
+  border-radius: 14px;
   background: var(--paper);
   transition: box-shadow 200ms ease, transform 200ms ease;
 }
@@ -623,41 +622,102 @@
 
 .unitCard h3 {
   position: relative;
-  margin: 40px 0 25px;
+  max-width: 420px;
+  margin: 38px 0 22px;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 34px;
+  font-size: clamp(28px, 3vw, 36px);
   font-weight: 400;
+  line-height: 1.08;
 }
 
-.unitCard > p:not(.eyebrow) {
+.unitContent {
   position: relative;
-  max-width: 360px;
-  margin: 0 0 10px;
+  min-height: 300px;
+  padding: 46px 46px 38px;
+}
+
+.unitContent address {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
   color: var(--muted);
   font-size: 13px;
+  font-style: normal;
   line-height: 1.55;
+  gap: 12px;
 }
 
-.unitCard > div:not(.unitNumber) {
+.unitContent address > svg {
+  width: 19px;
+  min-width: 19px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--wine);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.unitContent address span span {
+  display: block;
+}
+
+.unitMap {
+  display: block;
+  width: calc(100% - 32px);
+  height: 300px;
+  margin: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #e3d8ce;
+}
+
+.unitActions {
   display: flex;
-  gap: 25px;
-  margin-top: 38px;
+  padding: 20px 16px 24px;
+  gap: 12px;
 }
 
-.unitCard a {
+.unitActions a {
+  display: inline-flex;
+  min-height: 48px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid var(--wine);
+  border-radius: 4px;
   color: var(--wine);
+  gap: 9px;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.07em;
   text-decoration: none;
   text-transform: uppercase;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-.unitCard > small {
-  position: absolute;
-  bottom: 28px;
-  color: #9a8880;
-  font-size: 9px;
+.unitActions a:first-child {
+  background: var(--wine);
+  color: white;
+}
+
+.unitActions a:hover,
+.unitActions a:focus-visible {
+  background: var(--wine-dark);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.unitActions svg {
+  width: 17px;
+  min-width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .eventsSection {
@@ -1279,8 +1339,11 @@
   .menuItems article { min-height: 110px; padding-right: 4px; padding-left: 4px; }
   .menuItems h3 { font-size: 20px; }
   .unitGrid { grid-template-columns: 1fr; }
-  .unitCard { min-height: 390px; padding: 38px 28px; }
-  .unitCard > small { right: 24px; bottom: 22px; left: 28px; }
+  .unitContent { min-height: 0; padding: 38px 28px 32px; }
+  .unitCard h3 { margin-top: 34px; }
+  .unitMap { height: 290px; }
+  .unitActions { flex-direction: column; }
+  .unitActions a { flex: auto; }
   .eventsImage { min-height: 440px; }
   .eventsCopy { padding: 78px 22px; }
   .eventsCopy h2 { font-size: 46px; }

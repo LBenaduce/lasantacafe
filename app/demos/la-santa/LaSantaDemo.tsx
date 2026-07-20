@@ -11,6 +11,23 @@ const mediatrixInstagram = "https://www.instagram.com/mediatrixtech/";
 const mediatrixWhatsApp =
   "https://wa.me/5555999357388?text=Ol%C3%A1%2C%20vim%20pela%20demonstra%C3%A7%C3%A3o%20da%20La%20Santa%20e%20quero%20comprar%20este%20site.";
 
+function MapPinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
+}
+
+function NavigationIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="m3 11 18-8-8 18-2.2-7.8L3 11Z" />
+    </svg>
+  );
+}
+
 function MediatrixMark({ compact = false }: { compact?: boolean }) {
   return (
     <span
@@ -177,22 +194,49 @@ export function LaSantaDemo() {
       <section className={`${styles.section} ${styles.unitsSection}`} id="unidades" aria-labelledby="units-title">
         <div className={styles.sectionHeading}>
           <p className={styles.eyebrow}>Perto de você</p>
-          <h2 id="units-title">Encontre a sua La Santa</h2>
-          <p>Endereços e horários reunidos para facilitar cada visita.</p>
+          <h2 id="units-title">Nossas Unidades</h2>
+          <p>Escolha a unidade mais próxima e trace a sua rota.</p>
         </div>
         <div className={styles.unitGrid}>
           {units.map((unit, index) => (
             <article className={styles.unitCard} key={unit.name}>
-              <div className={styles.unitNumber}>0{index + 1}</div>
-              <p className={styles.eyebrow}>Santa Maria · RS</p>
-              <h3>{unit.name}</h3>
-              <p>{unit.address}</p>
-              <p>{unit.hours}</p>
-              <div>
-                <a href="#contato">Como chegar <span aria-hidden="true">↗</span></a>
-                <a href="#contato">WhatsApp <span aria-hidden="true">→</span></a>
+              <div className={styles.unitContent}>
+                <div className={styles.unitNumber} aria-hidden="true">0{index + 1}</div>
+                <p className={styles.eyebrow}>Santa Maria · RS</p>
+                <h3>{unit.name}</h3>
+                <address>
+                  <MapPinIcon />
+                  <span>{unit.address.map((line) => <span key={line}>{line}</span>)}</span>
+                </address>
               </div>
-              <small>Informações ilustrativas — confirmar com a empresa.</small>
+              <iframe
+                className={styles.unitMap}
+                src={unit.mapUrl}
+                title={`Mapa da ${unit.name}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className={styles.unitActions}>
+                <a
+                  href={unit.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Abrir localização da ${unit.name} no Google Maps (nova aba)`}
+                >
+                  <MapPinIcon />
+                  Abrir no Google Maps
+                </a>
+                <a
+                  href={unit.wazeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Abrir rota para a ${unit.name} no Waze (nova aba)`}
+                >
+                  <NavigationIcon />
+                  Abrir no Waze
+                </a>
+              </div>
             </article>
           ))}
         </div>
